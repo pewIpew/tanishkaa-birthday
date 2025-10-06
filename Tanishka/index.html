@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Tanishka 💖</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      height: 100vh;
+      background-image: url('background.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    p {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+    }
+
+    .icons {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .icon {
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .icon:hover {
+      transform: scale(1.15);
+      opacity: 0.9;
+    }
+
+    .emoji {
+      font-size: 2.8rem;
+      display: block;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    }
+
+    .label {
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      color: #ffeaf1;
+      opacity: 0.85;
+    }
+
+    .note {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.95);
+      color: #111;
+      padding: 20px 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+      display: none;
+      z-index: 10;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translate(-50%, -48%);}
+      to {opacity: 1; transform: translate(-50%, -50%);}
+    }
+
+    .note h2 {
+      margin-top: 0;
+      color: #e91e63;
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #333;
+      font-size: 1.3rem;
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      opacity: 0.8;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+      z-index: 2;
+    }
+
+    /* Overlay to make text readable */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <h1>Happy Birthday, Tanishka 🎂</h1>
+  <p>Click the flowers and ice creams to reveal your notes 💕</p>
+
+  <div class="icons">
+    <div class="icon" data-note="1">
+      <span class="emoji">🌸</span>
+      <span class="label">I miss you</span>
+    </div>
+    <div class="icon" data-note="2">
+      <span class="emoji">🌼</span>
+      <span class="label">Adorable even angry</span>
+    </div>
+    <div class="icon" data-note="3">
+      <span class="emoji">🍦</span>
+      <span class="label">Cutest & hottest</span>
+    </div>
+    <div class="icon" data-note="4">
+      <span class="emoji">🍧</span>
+      <span class="label">Spam me with reels</span>
+    </div>
+  </div>
+
+  <footer>Made with ❤️ by Piyush</footer>
+
+  <div class="note" id="note">
+    <button class="close-btn" onclick="closeNote()">×</button>
+    <h2 id="noteTitle"></h2>
+    <p id="noteText"></p>
+  </div>
+
+  <!-- Music autoplay workaround -->
+ <audio id="bg-music" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+  <script>
+    const notes = {
+      1: {
+        title: "I Miss You 🌸",
+        text: "Tanishka, I miss you through every sunrise and every quiet night. Even miles apart, you’re the constant thought that makes my heart warm. Distance means nothing when someone means everything."
+      },
+      2: {
+        title: "Adorable Even When Angry 🌼",
+        text: "Even when you're angry or upset, you're still the most adorable person alive. Your little rants, your pout — all of it just makes me love you more."
+      },
+      3: {
+        title: "Cutest & Hottest 🍦",
+        text: "You’re the perfect mix — the sweetest, cutest, most adorable and yet the hottest. You’re my favorite chaos in the best way possible."
+      },
+      4: {
+        title: "Reels & Smiles 🍧",
+        text: "I love when you spam me with reels — each one feels like a tiny piece of you reaching across the distance. Never stop sending them; they make my days better."
+      }
+    };
+
+    const icons = document.querySelectorAll('.icon');
+    const noteBox = document.getElementById('note');
+    const noteTitle = document.getElementById('noteTitle');
+    const noteText = document.getElementById('noteText');
+    const bgMusic = document.getElementById('bg-music');
+
+    icons.forEach(icon => {
+      icon.addEventListener('click', () => {
+        const note = notes[icon.dataset.note];
+        noteTitle.innerText = note.title;
+        noteText.innerText = note.text;
+        noteBox.style.display = 'block';
+      });
+    });
+
+    function closeNote() {
+      noteBox.style.display = 'none';
+    }
+
+    // Play music after user interacts
+    document.body.addEventListener('click', () => {
+      bgMusic.play().catch(() => {});
+    }, { once: true });
+  </script>
+</body>
+</html>
